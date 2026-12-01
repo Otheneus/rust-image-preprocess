@@ -1,0 +1,5 @@
+2000 images re-encoded q90 4:2:0, Rust vs Python (Pillow) output
+resize only (same decoded pixels in): 4.30% of u8 values differ, max |diff| 2
+decode + resize: 17.12% of u8 values differ, mean |diff| 0.1949, max |diff| 6
+normalised tensor: mean |diff| 0.00338, max |diff| 0.1046
+age model (fp32 ONNX): top-1 agreement 99.9%, accuracy 96.5% (python) vs 96.4% (rust), max |prob diff| 0.1606

@@ -1,0 +1,39 @@
+cores: 20
+
+== 200x200 JPEGs, 512 images ==
+single-image latency (median / p99, us)
+  python       2623 /     7898
+  rust          627 /     1587   -> 4.2x faster
+throughput, batches of 64 (img/s, speedup vs python 1 thread)
+  python, 1 thread                335     1.0x
+  python, 20-thread pool         1242     3.7x
+  rust, 1 thread                 1214     3.6x
+  rust, 2 threads                2470     7.4x
+  rust, 4 threads                4417    13.2x
+  rust, 8 threads                6612    19.7x
+  rust, 20 threads               8328    24.8x
+peak extra memory during one call (MB, output array included)
+  python, single image              1.87   (output 0.57)
+  rust, single image                0.47   (output 0.57)   -75% vs python
+  python, batch of 64              73.64   (output 36.75)
+  rust, batch of 64, 1 thread      36.72   (output 36.75)   -50% vs python
+  rust, batch of 64, 20 threads    41.29   (output 36.75)   -44% vs python
+
+== 1024x1024 JPEGs, 128 images ==
+single-image latency (median / p99, us)
+  python      11317 /    21932
+  rust         3263 /     4786   -> 3.5x faster
+throughput, batches of 64 (img/s, speedup vs python 1 thread)
+  python, 1 thread                 85     1.0x
+  python, 20-thread pool          431     5.0x
+  rust, 1 thread                  290     3.4x
+  rust, 2 threads                 575     6.7x
+  rust, 4 threads                1109    13.0x
+  rust, 8 threads                1664    19.5x
+  rust, 20 threads               1815    21.2x
+peak extra memory during one call (MB, output array included)
+  python, single image              9.06   (output 0.57)
+  rust, single image                3.12   (output 0.57)   -66% vs python
+  python, batch of 64              71.33   (output 36.75)
+  rust, batch of 64, 1 thread      39.14   (output 36.75)   -45% vs python
+  rust, batch of 64, 20 threads    79.44   (output 36.75)   +11% vs python

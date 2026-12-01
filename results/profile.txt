@@ -1,0 +1,33 @@
+== 200x200 (Face-Age-10K), 500 images, single thread ==
+Python (Pillow + NumPy)
+  stage                         us/img   share
+  decode                        1320.4     51%
+  convert RGB                     23.3      1%
+  resize                         430.7     17%
+  to float /255                  163.0      6%
+  normalize                      571.2     22%
+  HWC->CHW copy                   62.7      2%
+  total                         2571.3
+Rust
+  stage                         us/img   share
+  decode                         421.7     65%
+  resize                         123.7     19%
+  normalize + CHW (fused)        102.0     16%
+  total                          647.4
+
+== 1024x1024 (re-encoded, q90), 100 images, single thread ==
+Python (Pillow + NumPy)
+  stage                         us/img   share
+  decode                        3412.9     40%
+  convert RGB                    475.1      6%
+  resize                        3746.2     44%
+  to float /255                  236.4      3%
+  normalize                      592.7      7%
+  HWC->CHW copy                   72.6      1%
+  total                         8535.9
+Rust
+  stage                         us/img   share
+  decode                        2409.7     72%
+  resize                         831.0     25%
+  normalize + CHW (fused)        119.7      4%
+  total                         3360.4

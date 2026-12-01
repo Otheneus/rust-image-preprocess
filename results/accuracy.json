@@ -1,0 +1,23 @@
+{
+  "images": 2000,
+  "resize_only": {
+    "pct_pixels_differ": 4.295886147427721,
+    "max_abs_u8": 2
+  },
+  "decode_and_resize": {
+    "pct_pixels_differ": 4.295886147427721,
+    "mean_abs_u8": 0.042958874760841835,
+    "max_abs_u8": 2
+  },
+  "tensor": {
+    "mean_abs": 0.0007453699363395572,
+    "max_abs": 0.03501403331756592
+  },
+  "model": {
+    "top1_agreement_pct": 99.95,
+    "acc_python_pct": 96.5,
+    "acc_rust_pct": 96.45,
+    "max_abs_prob_diff": 0.09000697731971741,
+    "mean_abs_prob_diff": 0.0015218555927276611
+  }
+}

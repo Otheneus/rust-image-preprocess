@@ -1,0 +1,59 @@
+{
+  "cores": 20,
+  "200x200": {
+    "latency_us": {
+      "python": [
+        2622.64300181414,
+        7898.33100134274
+      ],
+      "rust": [
+        627.4160004977603,
+        1587.464998010546
+      ]
+    },
+    "throughput_img_s": {
+      "python, 1 thread": 335.4774210765877,
+      "python, 20-thread pool": 1242.44900101905,
+      "rust, 1 thread": 1214.4591955778963,
+      "rust, 2 threads": 2469.5902518876933,
+      "rust, 4 threads": 4417.461614924716,
+      "rust, 8 threads": 6612.173489639936,
+      "rust, 20 threads": 8328.060928252291
+    },
+    "peak_mem_bytes": {
+      "python, single image": 1957888,
+      "rust, single image": 491520,
+      "python, batch of 64": 77221888,
+      "rust, batch of 64, 1 thread": 38502400,
+      "rust, batch of 64, 20 threads": 43298816
+    }
+  },
+  "1024x1024": {
+    "latency_us": {
+      "python": [
+        11316.767995595,
+        21931.722993031144
+      ],
+      "rust": [
+        3262.6789979985915,
+        4786.138000781648
+      ]
+    },
+    "throughput_img_s": {
+      "python, 1 thread": 85.47307286149818,
+      "python, 20-thread pool": 430.7410157783474,
+      "rust, 1 thread": 289.8322186421795,
+      "rust, 2 threads": 574.7186045126383,
+      "rust, 4 threads": 1109.2899305330916,
+      "rust, 8 threads": 1664.3348857530634,
+      "rust, 20 threads": 1815.2603834753675
+    },
+    "peak_mem_bytes": {
+      "python, single image": 9502720,
+      "rust, single image": 3276800,
+      "python, batch of 64": 74792960,
+      "rust, batch of 64, 1 thread": 41046016,
+      "rust, batch of 64, 20 threads": 83296256
+    }
+  }
+}

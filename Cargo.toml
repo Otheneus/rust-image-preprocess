@@ -1,0 +1,21 @@
+[package]
+name = "fastprep"
+version = "0.1.0"
+edition = "2024"
+description = "Rust/PyO3 rewrite of the age-model-serving image preprocessing stage"
+license = "MIT"
+
+[lib]
+name = "fastprep"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = "0.30"
+numpy = "0.30"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+fast_image_resize = "6"
+rayon = "1"
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
